@@ -148,9 +148,10 @@
                 <div class="sub">DEVELOPER</div>
               </div>
               <p class="hero-description">
-                Passionate about creating intuitive and engaging user
-                experiences. Specialize in transforming ideas into beautifully
-                crafted, scalable applications using modern technologies.
+                Fullstack and blockchain developer building end-to-end web apps,
+                predictive engines, and decentralized products — from Next.js and
+                Node.js backends to Solidity on Celo. See the Experience tab for
+                roles and duties from my resume.
               </p>
               <div class="stats-row">
                 <div v-for="stat in stats" :key="stat.label" class="stat-item">
@@ -173,13 +174,14 @@
             </section>
 
             <!-- Projects Section -->
-            <section v-else-if="activeTab === 1" key="projects" class="section">
+            <section v-else-if="activeTab === 2" key="projects" class="section">
               <div class="section-title">
-                <div class="main">RECENT</div>
+                <div class="main">SELECTED</div>
                 <div class="sub">PROJECTS</div>
               </div>
 
               <!-- Featured: BritHarvest -->
+              <div id="project-britharvest">
               <article class="featured-project">
                 <div class="featured-badges">
                   <span class="badge badge-flagship">★ Flagship project</span>
@@ -198,13 +200,7 @@
                   britharvest.store ↗
                 </a>
 
-                <details class="project-read-more featured-read-more">
-                  <summary>
-                    <span class="read-more-text">Read more</span>
-                    <span class="read-more-chevron" aria-hidden="true">⌄</span>
-                  </summary>
-                  <div class="read-more-body">
-
+                <div class="featured-read-more">
                 <div class="featured-gallery">
                   <button
                     v-for="(img, i) in featuredProject.images"
@@ -214,7 +210,7 @@
                     @click="openLightbox(featuredProject.images, i)"
                     :aria-label="`Enlarge screenshot: ${img.caption}`"
                   >
-                    <img :src="img.src" :alt="img.caption" loading="lazy" />
+                    <img :src="img.src" alt="" loading="lazy" />
                     <span class="gallery-caption">{{ img.caption }}</span>
                   </button>
                 </div>
@@ -222,6 +218,27 @@
                 <p class="featured-description">
                   {{ featuredProject.description }}
                 </p>
+
+                <div
+                  v-if="featuredProject.resumeDuties?.length"
+                  class="resume-duties-block"
+                >
+                  <h4 class="featured-subhead">Duties on my resume</h4>
+                  <p
+                    v-if="featuredProject.resumeRole"
+                    class="experience-role resume-role-line"
+                  >
+                    {{ featuredProject.resumeRole }}
+                  </p>
+                  <ul class="project-duties">
+                    <li
+                      v-for="duty in featuredProject.resumeDuties"
+                      :key="duty"
+                    >
+                      {{ duty }}
+                    </li>
+                  </ul>
+                </div>
 
                 <h4 class="featured-subhead">What makes it special</h4>
                 <ul class="featured-highlights">
@@ -294,17 +311,20 @@
                     >
                   </div>
                 </div>
-
-                  </div>
-                </details>
+                </div>
               </article>
+              </div>
 
-              <h3 v-if="projects.length" class="projects-list-heading">
-                Also on the resume
-              </h3>
-              <div v-if="projects.length" class="projects-list">
+              <div class="projects-list">
                 <details
                   v-for="(project, i) in projects"
+                  :id="
+                    project.name.includes('Brit Predictor')
+                      ? 'project-britpredictor'
+                      : project.name.includes('Armari')
+                        ? 'project-armari'
+                        : undefined
+                  "
                   :key="project.name"
                   class="project-item project-item-collapsible"
                   :style="{ animationDelay: `${i * 0.1}s` }"
@@ -317,6 +337,26 @@
                         :alt="project.name"
                         loading="lazy"
                       />
+                      <span
+                        v-else
+                        class="project-thumb-fallback"
+                        aria-hidden="true"
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path
+                            d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.91a1 1 0 0 0 0-1.83Z"
+                          />
+                          <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+                          <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+                        </svg>
+                      </span>
                     </div>
                     <div class="project-info">
                       <h3>
@@ -325,6 +365,9 @@
                           project.status
                         }}</span>
                       </h3>
+                      <p v-if="project.role" class="project-role">
+                        {{ project.role }}
+                      </p>
                       <p class="project-teaser">
                         {{ projectTeaser(project.description) }}
                       </p>
@@ -337,6 +380,14 @@
                     <p class="project-full-description">
                       {{ project.description }}
                     </p>
+                    <ul
+                      v-if="project.duties?.length"
+                      class="project-duties"
+                    >
+                      <li v-for="duty in project.duties" :key="duty">
+                        {{ duty }}
+                      </li>
+                    </ul>
                     <div class="project-links">
                       <a
                         v-if="project.githubLink"
@@ -405,13 +456,74 @@
               </div>
             </section>
 
+            <!-- Experience (from resume) -->
+            <section
+              v-else-if="activeTab === 1"
+              key="experience"
+              class="section"
+            >
+              <div class="section-title">
+                <div class="main">WORK</div>
+                <div class="sub">EXPERIENCE</div>
+              </div>
+              <p class="experience-intro">
+                Jobs, hackathons, and education from my resume. Product work is
+                only on the Projects tab (BritHarvest, Brit Predictor, Armari).
+              </p>
+
+              <div class="experience-list">
+                <article
+                  v-for="(job, i) in experience"
+                  :key="job.company + job.role"
+                  class="experience-item"
+                  :style="{ animationDelay: `${i * 0.08}s` }"
+                >
+                  <header class="experience-header">
+                    <p class="experience-kicker" v-if="job.category">
+                      {{ job.category }}
+                    </p>
+                    <h3>{{ job.company }}</h3>
+                    <p class="experience-role">
+                      {{ job.role }}
+                      <span class="experience-meta">· {{ job.period }}</span>
+                    </p>
+                    <p v-if="job.tagline" class="experience-tagline">
+                      {{ job.tagline }}
+                    </p>
+                  </header>
+                  <ul v-if="job.duties?.length" class="experience-duties">
+                    <li v-for="duty in job.duties" :key="duty">{{ duty }}</li>
+                  </ul>
+                </article>
+              </div>
+            </section>
+
             <!-- Tech Stack Section -->
-            <section v-else-if="activeTab === 2" key="stack" class="section">
+            <section v-else-if="activeTab === 3" key="stack" class="section">
               <div class="section-title">
                 <div class="main">TECH</div>
                 <div class="sub">STACK</div>
               </div>
               <div class="tech-categories">
+                <div class="tech-category">
+                  <h3>Frontend</h3>
+                  <div class="tech-grid">
+                    <div
+                      v-for="(tech, i) in frontendStack"
+                      :key="tech.name"
+                      class="tech-item"
+                      :style="{ animationDelay: `${i * 0.1}s` }"
+                    >
+                      <div class="tech-icon" :class="tech.class">
+                        {{ tech.icon }}
+                      </div>
+                      <div class="tech-info">
+                        <h4>{{ tech.name }}</h4>
+                        <p>{{ tech.type }}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
                 <div class="tech-category">
                   <h3>Backend & Databases</h3>
                   <div class="tech-grid">
@@ -432,10 +544,10 @@
                   </div>
                 </div>
                 <div class="tech-category">
-                  <h3>Frontend & Frameworks</h3>
+                  <h3>Python & data</h3>
                   <div class="tech-grid">
                     <div
-                      v-for="(tech, i) in frontendStack"
+                      v-for="(tech, i) in pythonStack"
                       :key="tech.name"
                       class="tech-item"
                       :style="{ animationDelay: `${i * 0.1}s` }"
@@ -473,11 +585,14 @@
             </section>
 
             <!-- Tools Section -->
-            <section v-else-if="activeTab === 3" key="tools" class="section">
+            <section v-else-if="activeTab === 4" key="tools" class="section">
               <div class="section-title">
-                <div class="main">DEV</div>
-                <div class="sub">TOOLS</div>
+                <div class="main">DEVOPS</div>
+                <div class="sub">&amp; TOOLS</div>
               </div>
+              <p class="experience-intro">
+                Same DevOps, cloud, and tools list as on my resume.
+              </p>
               <div class="tools-grid">
                 <div
                   v-for="(tool, i) in tools"
@@ -497,7 +612,7 @@
             </section>
 
             <!-- Contact Section -->
-            <section v-else-if="activeTab === 4" key="contact" class="section">
+            <section v-else-if="activeTab === 5" key="contact" class="section">
               <div class="section-title">
                 <div class="main">LET'S WORK</div>
                 <div class="sub">TOGETHER</div>
@@ -616,9 +731,14 @@ const tabs = [
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
   },
   {
+    id: "experience",
+    name: "Experience",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+  },
+  {
     id: "projects",
     name: "Projects",
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.91a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>',
   },
   {
     id: "stack",
@@ -666,9 +786,91 @@ const socials = [
 ];
 
 const stats = [
-  { value: "5+", label: "Years of Experience" },
-  { value: "20+", label: "Projects Completed" },
+  { value: "3+", label: "Years of Experience" },
+  { value: "3", label: "Selected Projects" },
   { value: "10+", label: "Happy Clients" },
+];
+
+const experience = [
+  {
+    category: "Professional experience",
+    company: "Mealport",
+    role: "Lead Fullstack Engineer",
+    period: "Jun 2026 – Present",
+    tagline:
+      "Hyper-local food delivery platform servicing restaurants and customers in Lagos.",
+    duties: [
+      "Architected and built the fullstack food delivery platform from 0 to 100 to rescue a stalled mobile effort, driving over ₦1,000,000+ in sales volume in its first month of launch.",
+      "Engineered a cost-optimized geolocation and delivery pricing engine using OpenStreetMap/Leaflet and server-side Haversine algorithms for real-time distance-based pricing, with a tuned 1.2s debounced search to limit API calls.",
+      "Integrated Paystack payment rails and custom in-app wallet infrastructure, enabling one-tap checkouts, ledger balance tracking, and multi-step UX guards for irreversible transactions.",
+      "Developed a domain-constrained AI dish recommendation engine for natural-language queries (e.g. spicy options under ₦4,000), strictly bounded to active menu inventory to prevent hallucinations.",
+    ],
+  },
+  {
+    company: "Ngbukas",
+    role: "Lead Fullstack Developer (Remote)",
+    period: "Jan 2024 – Jan 2026",
+    tagline:
+      "Location-based automotive marketplace connecting car owners with vendors, mechanics, and towing services via escrow payments.",
+    duties: [
+      "Re-architected core codebase and UI/UX workflow, resolving architectural flaws to realign product features with business logic while optimizing development costs.",
+      "Engineered a location-aware marketplace with an integrated escrow payment engine, securing multi-party transactions between car owners, vendors, mechanics, and towing services.",
+      "Built an AI-driven community automotive forum with a recommendation engine that matched diagnostic discussions with nearby spare parts dealers and purchase links.",
+      "Scaled platform adoption from 0 to 10,000+ users and onboarded 46+ vendors across web and mobile.",
+      "Mentored junior developers and established code review standards to accelerate feature delivery.",
+    ],
+  },
+  {
+    company: "Bloomrydes",
+    role: "Lead Backend & Fullstack Engineer (Consultant)",
+    period: "Aug 2021 – Present",
+    tagline:
+      'On-demand ride-hailing and mobility platform offering shared commuting ("9-5"), private bookings, and interstate transit in Nigeria.',
+    duties: [
+      'Spearheaded backend architecture overhaul from legacy systems, scaling infrastructure to support 4,000+ riders and multi-tiered mobility services ("9-5" car-sharing, private comfort rides, and interstate transit).',
+      "Resolved critical payment and wallet synchronization bugs by restructuring transaction reference verification pipelines.",
+      "Built and launched the web platform from scratch: new database schema, Docker containerization, and deployment on DigitalOcean.",
+      "Engineered migration to a dedicated private server for growing traffic and high-frequency payment processing.",
+      "Integrated secure Google OAuth authentication using Passport.js and Node.js.",
+      "Mentored IT software engineering interns over two years across HTML, CSS, JavaScript, and Java.",
+    ],
+  },
+  {
+    category: "Hackathons & open source",
+    company: "Monad Global Hackathon",
+    role: "5th Place Winner (Top 5 of 100+ applicants)",
+    period: "Web3 ecosystem",
+    tagline: "From the resume hackathons section.",
+    duties: [
+      "Competed against 100+ global development teams to build high-throughput Web3 applications on the Monad EVM ecosystem, ranking 5th overall while contributing to a Web3Bridge cohort sweep of top awards.",
+    ],
+  },
+  {
+    company: "Stellar Drips Wave Network Program",
+    role: "Open Source Contributor (Seasons 2–6)",
+    period: "Stellar Foundation",
+    tagline: "Selected across five consecutive contribution cycles.",
+    duties: [
+      "Contributed core code fixes, merged pull requests, and resolved high-priority open-source repository issues across the Stellar and Soroban ecosystem.",
+    ],
+  },
+  {
+    category: "Education & intensive training",
+    company: "Miva Open University",
+    role: "Bachelor's Degree in Computer Science / Software Engineering",
+    period: "Expected: May 2028",
+    tagline: "",
+    duties: [],
+  },
+  {
+    company: "Web3Bridge Africa",
+    role: "16-Week Intensive Web3 & Smart Contract Engineering Program",
+    period: "Jan 2026 – Present",
+    tagline: "",
+    duties: [
+      "Completed an intensive 16-week immersive cohort specializing in advanced Solidity smart contract architecture, EVM mechanics, security auditing, and production-grade dApp engineering.",
+    ],
+  },
 ];
 
 const skills = [
@@ -702,6 +904,14 @@ const skills = [
 const featuredProject = {
   name: "BritHarvest",
   liveLink: "https://britharvest.store/",
+  resumeRole: "Lead Smart Contract & Web3 Developer · Decentralized dApp",
+  resumeDuties: [
+    "Architected a decentralized escrow and farm-funding protocol on the Celo blockchain, securing agricultural investments through automated stage-based payout releases.",
+    "Engineered a 3-agent commit-reveal consensus engine, utilizing SHA-256 cryptographic commit hashes to enable sealed field readings (soil pH, plant density, GPS) and prevent data copying among inspectors.",
+    "Built an automated outlier diagnostic and reputation algorithm, dynamically flagging readings exceeding tolerance thresholds and automatically adjusting inspector reputation scores.",
+    "Designed multi-party release security, requiring majority consensus (2-of-3 agronomists) and mandatory farmer countersignatures before executing automated smart contract escrow transfers.",
+    "Developed role-based synced interfaces (RBAC) tailored for four stakeholder roles (Funders, Farmers, Landowners, Agronomists) using Next.js, TypeScript, and Viem/Wagmi.",
+  ],
   tagline:
     "Verified, staged farm funding for Nigeria. Money moves only when the work is proven.",
   description:
@@ -830,7 +1040,25 @@ function projectTeaser(text, max = 140) {
 
 const projects = [
   {
+    name: "Brit Predictor",
+    role: "Creator & Lead Python Developer · Statistical AI Engine",
+    description:
+      "Automated match probability and public audit pipeline across 20+ football leagues — Dixon-Coles modeling, leak-free backtests, and market-vs-model discrepancy flags.",
+    image: null,
+    githubLink: null,
+    liveLink: null,
+    videoLink: null,
+    duties: [
+      "Engineered an automated match probability engine across 20+ leagues, refining a modified Dixon-Coles goals distribution model with exponential time-decay weighting (1-year half-life) on 3+ seasons of historical match data.",
+      "Designed point-in-time backtesting architecture, dynamically refitting regression models daily using strict historical boundaries to eliminate data leakage and ensure prediction integrity.",
+      "Built a market discrepancy algorithm, stripping bookmaker margins to compute true implied market probabilities and flagging high-variance value opportunities where statistical predictions diverged from market odds.",
+      "Integrated multi-source automated pipelines, ingesting match data (football-data.co.uk, ESPN API, FPL) and deploying LLM/AI models to extract verbatim player injury reports from international news feeds (AS, Marca, BBC).",
+      "Automated real-time result verification and public audit scoring, locking pre-match calls (1, X, 2, Double Chance) before kick-off and grading predictions within minutes of full-time against live ESPN scoreboards.",
+    ],
+  },
+  {
     name: "Armari — AI Virtual Try-On Fashion Store",
+    role: "Creator & Lead Fullstack Developer · AI Virtual Try-On",
     description:
       "AI virtual try-on for a fashion store: shoppers upload a photo, frame it in a built-in drag-and-zoom cropper, and see themselves wearing a shirt in about 20 seconds — powered by the IDM-VTON diffusion model, called securely through a serverless function. Around it sits a full React + TypeScript storefront with catalogue filters by category, price, colour and size, size selection, and booking for pickup or delivery with a payment-confirmation step.",
     status: "In progress",
@@ -838,71 +1066,58 @@ const projects = [
     githubLink: null,
     liveLink: "https://clothing-ecommerce-navy.vercel.app/",
     videoLink: "https://www.instagram.com/reel/DewZFR-NmG9/",
+    duties: [
+      "Built a React + TypeScript fashion storefront with catalogue filters (category, price, colour, size), size selection, and booking for pickup or delivery with a payment-confirmation step.",
+      "Shipped in-browser drag-and-zoom photo cropping so shoppers frame the garment area before try-on.",
+      "Integrated IDM-VTON virtual try-on through a secure serverless call; typical turnaround ~20 seconds per look.",
+      "Separated heavy inference from the client so model keys and GPU workloads never ship to the browser.",
+    ],
   },
 ];
 
 const backendStack = [
-  { name: "Node.js", type: "Runtime Environment", icon: "N", class: "node" },
-  { name: "Express.js", type: "Web Framework", icon: "Ex", class: "express" },
-  { name: "MongoDB", type: "NoSQL Database", icon: "M", class: "mongo" },
-  { name: "PostgreSQL", type: "SQL Database", icon: "Pg", class: "postgres" },
-  { name: "OAuth/JWT", type: "Authentication", icon: "🔐", class: "auth" },
+  { name: "Node.js", type: "Runtime", icon: "N", class: "node" },
+  { name: "Express.js", type: "REST APIs", icon: "Ex", class: "express" },
+  { name: "PostgreSQL", type: "SQL database", icon: "Pg", class: "postgres" },
+  { name: "MongoDB", type: "NoSQL database", icon: "M", class: "mongo" },
+  { name: "Passport.js", type: "OAuth / JWT", icon: "🔐", class: "auth" },
 ];
 
 const frontendStack = [
-  {
-    name: "JavaScript",
-    type: "Programming Language",
-    icon: "JS",
-    class: "javascript",
-  },
-  {
-    name: "TypeScript",
-    type: "Typed JavaScript",
-    icon: "TS",
-    class: "typescript",
-  },
-  { name: "Next.js", type: "React Framework", icon: "N", class: "next" },
-  { name: "React", type: "UI Library", icon: "R", class: "react" },
-  { name: "Vue.js", type: "Progressive Framework", icon: "V", class: "vue" },
-  { name: "Tailwind CSS", type: "Utility CSS", icon: "T", class: "tailwind" },
+  { name: "TypeScript", type: "Typed JavaScript", icon: "TS", class: "typescript" },
+  { name: "JavaScript", type: "ES6+", icon: "JS", class: "javascript" },
+  { name: "React", type: "UI library", icon: "R", class: "react" },
+  { name: "Next.js", type: "React framework", icon: "N", class: "next" },
+  { name: "Vue.js", type: "UI framework", icon: "V", class: "vue" },
+  { name: "Tailwind CSS", type: "Utility CSS", icon: "Tw", class: "tailwind" },
+  { name: "Redux", type: "Client state", icon: "Rx", class: "redux" },
+];
+
+const pythonStack = [
+  { name: "Python", type: "3.x", icon: "Py", class: "python" },
+  { name: "Dixon–Coles", type: "Statistical modeling", icon: "Σ", class: "stats" },
+  { name: "Backtesting", type: "Time-series / PIT", icon: "BT", class: "stats" },
+  { name: "LLM / NLP", type: "News & injury ingest", icon: "AI", class: "llm" },
 ];
 
 const web3Stack = [
-  {
-    name: "Solidity",
-    type: "Smart Contracts",
-    icon: "S",
-    class: "solidity",
-  },
-  {
-    name: "Foundry",
-    type: "Development Framework",
-    icon: "F",
-    class: "foundry",
-  },
-  {
-    name: "Hardhat",
-    type: "Development Framework",
-    icon: "H",
-    class: "hardhat",
-  },
-    {
-    name: "Remix",
-    type: "Development Framework",
-    icon: "R",
-    class: "remix",
-  },
+  { name: "Solidity", type: "Smart contracts", icon: "S", class: "solidity" },
+  { name: "Celo", type: "L2 / EVM chain", icon: "C", class: "celo" },
+  { name: "Viem / Wagmi", type: "dApp clients", icon: "Vw", class: "viem" },
+  { name: "Hardhat", type: "Contract tooling", icon: "H", class: "hardhat" },
+  { name: "Foundry", type: "Tests & forge", icon: "F", class: "foundry" },
+  { name: "EIP-2535", type: "Diamond proxy", icon: "◆", class: "diamond" },
+  { name: "Soroban", type: "Stellar contracts", icon: "St", class: "stellar" },
 ];
 
 const tools = [
-  { name: "Git", type: "Version Control", icon: "G", class: "git" },
   { name: "Docker", type: "Containerization", icon: "D", class: "docker" },
-  { name: "Google Cloud", type: "Cloud Platform", icon: "GC", class: "gcloud" },
-  { name: "VS Code", type: "Code Editor", icon: "VS", class: "vscode" },
-  { name: "Postman", type: "API Testing", icon: "P", class: "postman" },
-  { name: "Swagger", type: "API Documentation", icon: "S", class: "swagger" },
-  { name: "Jenkins", type: "CI/CD Pipeline", icon: "J", class: "jenkins" },
+  { name: "DigitalOcean", type: "Cloud hosting", icon: "DO", class: "digitalocean" },
+  { name: "Linux", type: "Server management", icon: "Lx", class: "linux" },
+  { name: "Git / GitHub", type: "Version control", icon: "G", class: "git" },
+  { name: "Postman", type: "API testing", icon: "P", class: "postman" },
+  { name: "Vercel", type: "Frontend deploys", icon: "▲", class: "vercel" },
+  { name: "Agile / Scrum", type: "Delivery process", icon: "Ag", class: "agile" },
 ];
 
 const contactMethods = [
@@ -1357,6 +1572,109 @@ const contactMethods = [
   color: white;
 }
 
+.experience-intro {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 52ch;
+  margin: -16px 0 28px;
+}
+
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.experience-item {
+  background: var(--bg-card);
+  border: 1px solid var(--item-border);
+  border-radius: 18px;
+  padding: 22px 24px;
+  animation: fadeInUp 0.5s ease forwards;
+  opacity: 0;
+}
+
+.experience-kicker {
+  font-family: "Space Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent-orange);
+  margin-bottom: 8px;
+}
+
+.experience-header h3 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+
+.experience-role {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.experience-meta {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.experience-tagline {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--border-dashed);
+}
+
+.experience-duties {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.experience-duties li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.experience-duties li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--accent-lime);
+  font-weight: 700;
+}
+
+.resume-duties-block {
+  margin-bottom: 24px;
+}
+
+.resume-role-line {
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.projects-resume-note {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0 0 12px;
+  max-width: 48ch;
+}
+
 .projects-list-heading {
   font-size: 14px;
   font-weight: 700;
@@ -1364,6 +1682,38 @@ const contactMethods = [
   letter-spacing: 2px;
   color: var(--text-secondary);
   margin: 8px 0 20px;
+}
+
+.project-role {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-orange);
+  margin: 4px 0 6px;
+}
+
+.project-duties {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.project-duties li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.project-duties li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--accent-lime);
+  font-weight: 700;
 }
 
 .projects-list {
@@ -1406,7 +1756,34 @@ const contactMethods = [
 }
 
 .featured-read-more {
-  margin-top: 16px;
+  margin-top: 20px;
+}
+
+.resume-project-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.resume-project-chip {
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-lime);
+  color: var(--accent-lime);
+  text-decoration: none;
+  background: rgba(200, 255, 0, 0.06);
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.resume-project-chip:hover {
+  background: rgba(200, 255, 0, 0.14);
+  transform: translateY(-1px);
 }
 
 .read-more-body {
@@ -1447,6 +1824,10 @@ const contactMethods = [
 
 .project-item-collapsible[open] > summary {
   border-bottom: 1px solid var(--item-border);
+}
+
+.project-item-collapsible[open] .project-teaser {
+  display: none;
 }
 
 .project-item-collapsible[open] .project-summary-cta::after {
@@ -1505,6 +1886,24 @@ const contactMethods = [
   flex-shrink: 0;
   background-color: var(--app-bg);
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-thumb-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--accent-lime);
+  background: rgba(200, 255, 0, 0.08);
+}
+
+.project-thumb-fallback svg {
+  width: 32px;
+  height: 32px;
 }
 
 .project-thumb img {
@@ -1721,6 +2120,32 @@ const contactMethods = [
 .tech-icon.remix {
   background: linear-gradient(135deg, #2f6fd1, #1e4f9e);
 }
+.tech-icon.redux {
+  background: linear-gradient(135deg, #764abc, #593d88);
+}
+.tech-icon.python {
+  background: linear-gradient(135deg, #3776ab, #ffd43b);
+  color: #1a1a1a;
+}
+.tech-icon.stats {
+  background: linear-gradient(135deg, #0ea5e9, #0369a1);
+}
+.tech-icon.llm {
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
+}
+.tech-icon.celo {
+  background: linear-gradient(135deg, #35d07f, #1f8a54);
+  color: #0a0a0a;
+}
+.tech-icon.viem {
+  background: linear-gradient(135deg, #ff6b35, #ff9f43);
+}
+.tech-icon.diamond {
+  background: linear-gradient(135deg, #a855f7, #6d28d9);
+}
+.tech-icon.stellar {
+  background: linear-gradient(135deg, #08b5e5, #0a2540);
+}
 
 .tech-info h4 {
   font-size: 16px;
@@ -1789,6 +2214,19 @@ const contactMethods = [
 }
 .tool-icon.jenkins {
   background: linear-gradient(135deg, #d33833, #ef3d3d);
+}
+.tool-icon.digitalocean {
+  background: #0080ff;
+}
+.tool-icon.vercel {
+  background: #111;
+}
+.tool-icon.linux {
+  background: linear-gradient(135deg, #fcc624, #333);
+}
+.tool-icon.agile {
+  background: linear-gradient(135deg, #ff6b35, #c8ff00);
+  color: #0a0a0a;
 }
 
 .tool-info h4 {

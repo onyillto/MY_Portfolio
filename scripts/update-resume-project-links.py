@@ -32,8 +32,8 @@ BRITHARVEST_CONTRACT = (
     "0x69F31125289A1E6A84426473aA852c4E35ce12BE"
 )
 
-# Only these names appear in the resume appendix (Brit Predictor + BritHarvest stay on backup page 2).
-APPENDIX_PROJECT_NAMES = ("Armari",)
+# On backup page 2 already — never duplicate in the appendix.
+PAGE2_PROJECT_MARKERS = ("brit predictor", "britharvest")
 
 ARMARI_DETAIL = {
     "role": "Creator & Lead Fullstack Developer",
@@ -68,13 +68,7 @@ def load_featured_from_app_vue() -> dict | None:
     }
 
 
-def load_projects_from_app_vue() -> list[dict]:
-    text = APP_VUE.read_text(encoding="utf-8")
-    block = re.search(r"const projects = \[(.*?)\n\];", text, re.S)
-    if not block:
-        raise RuntimeError("Could not find projects array in App.vue")
-
-    raw = block.group(1)
+def _parse_projects_block(raw: str) -> list[dict]:
     projects: list[dict] = []
     pattern = re.compile(
         r"name:\s*\"([^\"]+)\".*?description:\s*\"((?:\\.|[^\"])*)\".*?"
@@ -101,6 +95,18 @@ def load_projects_from_app_vue() -> list[dict]:
             }
         )
     return projects
+
+
+def load_projects_from_source(text: str) -> list[dict]:
+    block = re.search(r"const projects = \[(.*?)\n\];", text, re.S)
+    if not block:
+        raise RuntimeError("Could not find projects array in source")
+    return _parse_projects_block(block.group(1))
+
+
+def load_portfolio_projects_for_resume() -> list[dict]:
+    """Same limited list as the portfolio site (not the old 15-project list)."""
+    return load_projects_from_source(APP_VUE.read_text(encoding="utf-8"))
 
 
 def link_line(project: dict) -> str:
@@ -131,12 +137,14 @@ def featured_link_line(featured: dict) -> str:
     return " · ".join(parts) if parts else ""
 
 
-def pick_appendix_projects(projects: list[dict]) -> list[dict]:
+def appendix_projects_from_portfolio(projects: list[dict]) -> list[dict]:
+    """Only extra resume projects not already on backup page 2 (e.g. Armari)."""
     chosen: list[dict] = []
-    for needle in APPENDIX_PROJECT_NAMES:
-        for p in projects:
-            if needle.lower() in p["name"].lower() and p not in chosen:
-                chosen.append(p)
+    for p in projects:
+        label = p["name"].lower()
+        if any(marker in label for marker in PAGE2_PROJECT_MARKERS):
+            continue
+        chosen.append(p)
     return chosen
 
 
@@ -215,10 +223,11 @@ def build_portfolio_projects_page(projects: list[dict]) -> bytes:
     )
 
     story = [
-        Paragraph("PROJECT DETAIL", title),
+        Paragraph("ADDITIONAL RESUME PROJECT", title),
         Paragraph(
-            "Brit Predictor and BritHarvest (Celo) are on page 2. "
-            f'Full portfolio: <link href="{PORTFOLIO_URL}">{PORTFOLIO_URL}</link>',
+            "Page 2 lists Brit Predictor and BritHarvest (AI &amp; Blockchain). "
+            "This page matches the limited projects on my portfolio. "
+            f'<link href="{PORTFOLIO_URL}">{PORTFOLIO_URL}</link>',
             subtitle,
         ),
     ]
@@ -270,24 +279,15 @@ def patch_resume_pages(doc: fitz.Document) -> None:
     contract_label = "Contract: celo-sepolia.blockscout.com/...ce12BE"
     insert_text_link(page2, 36, 218, contract_label, BRITHARVEST_CONTRACT)
 
-    # Brit Predictor → portfolio anchor (no public app on site)
-    insert_text_link(
-        page2,
-        36,
-        72,
-        f"Portfolio: {PORTFOLIO_URL}",
-        PORTFOLIO_URL,
-    )
-
 def main() -> None:
     if not BACKUP.exists():
         raise SystemExit(f"Missing backup PDF: {BACKUP}")
     shutil.copy2(BACKUP, RESUME)
 
-    all_projects = load_projects_from_app_vue()
-    appendix_projects = pick_appendix_projects(all_projects)
+    all_projects = load_portfolio_projects_for_resume()
+    appendix_projects = appendix_projects_from_portfolio(all_projects)
     if not appendix_projects:
-        raise SystemExit("No appendix projects matched (expected Armari in App.vue).")
+        raise SystemExit("No appendix projects found.")
     appendix = build_portfolio_projects_page(appendix_projects)
 
     doc = fitz.open(RESUME)
