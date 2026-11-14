@@ -118,7 +118,11 @@
           <h1 class="profile-name">Onyinye Achomadu J.</h1>
           <div class="profile-badge"></div>
           <p class="profile-bio">
-           Software Engineering student and Full-Stack Developer with 5+ years of hands-on experience building scalable web applications across Web2 and Web3 ecosystems. Passionate about crafting intuitive user experiences through clean code and modern technology stacks. Specializing in backend architecture with Node.js/Express.js, dynamic frontends using React, Vue, and Next.js, and blockchain development with Solidity and Foundry—turning complex ideas into elegant, production-ready solutions that bridge traditional and decentralized technologies.
+            Fullstack &amp; Blockchain Developer with 5+ years building
+            end-to-end web apps, predictive engines, and decentralized products.
+            Frontends in Next.js, TypeScript, and React; backends in Node.js and
+            Python; smart contracts in Solidity (EVM, Celo, Soroban) with
+            Viem/Wagmi. Miva Computer Science student; Web3Bridge cohort.
           </p>
           <div class="social-links">
             <a
@@ -148,10 +152,10 @@
                 <div class="sub">DEVELOPER</div>
               </div>
               <p class="hero-description">
-                Fullstack and blockchain developer building end-to-end web apps,
-                predictive engines, and decentralized products — from Next.js and
-                Node.js backends to Solidity on Celo. See the Experience tab for
-                roles and duties from my resume.
+                Fullstack and blockchain developer: responsive frontends (Next.js,
+                TypeScript, React), APIs and data (Node.js, Python), and secure
+                contracts (Solidity, Celo, Viem/Wagmi). Roles and duties live on
+                Experience; selected builds on Projects.
               </p>
               <div class="stats-row">
                 <div v-for="stat in stats" :key="stat.label" class="stat-item">
@@ -655,7 +659,7 @@
 </template>
 
 <script setup>
-import { ref, watch, onMounted, onBeforeUnmount } from "vue";
+import { ref, watch, nextTick, onMounted, onBeforeUnmount } from "vue";
 
 const activeTab = ref(0);
 
@@ -690,11 +694,21 @@ const syncTabFromHash = () => {
   activeTab.value = index === -1 ? 0 : index;
 };
 
+const scrollPageToTop = () => {
+  window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+};
+
 watch(activeTab, (index) => {
   const hash = index === 0 ? "" : `#${tabs[index].id}`;
   if (window.location.hash !== hash) {
     history.pushState(null, "", hash || window.location.pathname);
   }
+  nextTick(scrollPageToTop);
+  requestAnimationFrame(scrollPageToTop);
+  setTimeout(scrollPageToTop, 80);
+  setTimeout(scrollPageToTop, 520);
 });
 
 onMounted(() => {
@@ -786,8 +800,8 @@ const socials = [
 ];
 
 const stats = [
-  { value: "3+", label: "Years of Experience" },
-  { value: "3", label: "Selected Projects" },
+  { value: "5+", label: "Years of Experience" },
+  { value: "20+", label: "Projects Completed" },
   { value: "10+", label: "Happy Clients" },
 ];
 
@@ -876,27 +890,27 @@ const experience = [
 
 const skills = [
   {
-    title: "Backend Development",
+    title: "Backend: Node.js, Express, APIs",
     color: "orange",
     icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>',
   },
   {
-    title: "Frontend & React, Vue, Next.js",
+    title: "Frontend: React, Vue, Next.js",
     color: "lime",
     icon: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>',
   },
   {
-    title: "Database & RESTful APIs",
+    title: "Python, stats & LLM pipelines",
     color: "purple",
     icon: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v10M4.22 4.22l4.24 4.24m7.08 7.08l4.24 4.24M1 12h6m6 0h10M4.22 19.78l4.24-4.24m7.08-7.08l4.24-4.24"/></svg>',
   },
   {
-    title: "DevOps & Cloud (GCP, Docker)",
+    title: "Docker, DigitalOcean, Vercel",
     color: "dark",
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
   },
   {
-    title: "Solidity and Foundry",
+    title: "Solidity, Celo, Viem/Wagmi",
     color: "lime",
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
   },
