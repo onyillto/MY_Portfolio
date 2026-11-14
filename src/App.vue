@@ -179,15 +179,31 @@
                 <div class="sub">PROJECTS</div>
               </div>
 
-              <!-- Featured: Briteck Harvest -->
+              <!-- Featured: BritHarvest -->
               <article class="featured-project">
                 <div class="featured-badges">
                   <span class="badge badge-flagship">★ Flagship project</span>
-                  <span class="badge">In development</span>
+                  <span class="badge">Live on Celo</span>
                   <span class="badge">🔒 Private repo</span>
                 </div>
                 <h3 class="featured-name">{{ featuredProject.name }}</h3>
                 <p class="featured-tagline">{{ featuredProject.tagline }}</p>
+                <a
+                  v-if="featuredProject.liveLink"
+                  class="featured-live-link"
+                  :href="featuredProject.liveLink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  britharvest.store ↗
+                </a>
+
+                <details class="project-read-more featured-read-more">
+                  <summary>
+                    <span class="read-more-text">Read more</span>
+                    <span class="read-more-chevron" aria-hidden="true">⌄</span>
+                  </summary>
+                  <div class="read-more-body">
 
                 <div class="featured-gallery">
                   <button
@@ -263,108 +279,129 @@
 
                 <div class="featured-walkthrough">
                   <p>{{ featuredProject.walkthrough }}</p>
-                  <a class="cta-button" :href="featuredProject.walkthroughHref"
-                    >Request a live walkthrough →</a
-                  >
+                  <div class="featured-cta-row">
+                    <a
+                      class="cta-button"
+                      :href="featuredProject.liveLink"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Open live app →</a
+                    >
+                    <a
+                      class="cta-button cta-button-secondary"
+                      :href="featuredProject.walkthroughHref"
+                      >Request a deep-dive walkthrough →</a
+                    >
+                  </div>
                 </div>
+
+                  </div>
+                </details>
               </article>
 
-              <div class="project-notice">
-                <div class="notice-icon">🔒</div>
-                <p>
-                  Note: Some project URLs are inaccessible due to security and
-                  confidentiality reasons, but I can provide a walkthrough upon
-                  request.
-                </p>
-              </div>
-              <div class="projects-list">
-                <div
+              <h3 v-if="projects.length" class="projects-list-heading">
+                Also on the resume
+              </h3>
+              <div v-if="projects.length" class="projects-list">
+                <details
                   v-for="(project, i) in projects"
                   :key="project.name"
-                  class="project-item"
+                  class="project-item project-item-collapsible"
                   :style="{ animationDelay: `${i * 0.1}s` }"
                 >
-                  <div class="project-thumb">
-                    <img
-                      v-if="project.image"
-                      :src="project.image"
-                      :alt="project.name"
-                    />
-                  </div>
-                  <div class="project-info">
-                    <h3>
-                      {{ project.name }}
-                      <span v-if="project.status" class="project-status">{{
-                        project.status
-                      }}</span>
-                    </h3>
-                    <p>{{ project.description }}</p>
-                  </div>
-                  <div class="project-links">
-                    <a
-                      v-if="project.githubLink"
-                      :href="project.githubLink"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="project-link"
-                      title="View Code"
-                      aria-label="View Code"
+                  <summary class="project-summary">
+                    <div class="project-thumb">
+                      <img
+                        v-if="project.image"
+                        :src="project.image"
+                        :alt="project.name"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="project-info">
+                      <h3>
+                        {{ project.name }}
+                        <span v-if="project.status" class="project-status">{{
+                          project.status
+                        }}</span>
+                      </h3>
+                      <p class="project-teaser">
+                        {{ projectTeaser(project.description) }}
+                      </p>
+                    </div>
+                    <span class="read-more-text project-summary-cta"
+                      >Read more</span
                     >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
+                  </summary>
+                  <div class="project-expanded">
+                    <p class="project-full-description">
+                      {{ project.description }}
+                    </p>
+                    <div class="project-links">
+                      <a
+                        v-if="project.githubLink"
+                        :href="project.githubLink"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="project-link"
+                        title="View Code"
+                        aria-label="View Code"
                       >
-                        <path
-                          d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
-                        />
-                      </svg>
-                    </a>
-                    <a
-                      v-if="project.liveLink"
-                      :href="project.liveLink"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="project-link"
-                      title="Live Demo"
-                      aria-label="Live Demo"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <path
+                            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                          />
+                        </svg>
+                      </a>
+                      <a
+                        v-if="project.liveLink"
+                        :href="project.liveLink"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="project-link"
+                        title="Live Demo"
+                        aria-label="Live Demo"
                       >
-                        <path
-                          d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
-                        />
-                        <polyline points="15 3 21 3 21 9" />
-                        <line x1="10" y1="14" x2="21" y2="3" />
-                      </svg>
-                    </a>
-                    <a
-                      v-if="project.videoLink"
-                      :href="project.videoLink"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="project-link"
-                      title="Watch Demo Video"
-                      aria-label="Watch Demo Video"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <path
+                            d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                          />
+                          <polyline points="15 3 21 3 21 9" />
+                          <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg>
+                      </a>
+                      <a
+                        v-if="project.videoLink"
+                        :href="project.videoLink"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="project-link"
+                        title="Watch Demo Video"
+                        aria-label="Watch Demo Video"
                       >
-                        <circle cx="12" cy="12" r="10" />
-                        <polygon points="10 8 16 12 10 16 10 8" />
-                      </svg>
-                    </a>
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        >
+                          <circle cx="12" cy="12" r="10" />
+                          <polygon points="10 8 16 12 10 16 10 8" />
+                        </svg>
+                      </a>
+                    </div>
                   </div>
-                  <!-- <div class="project-arrow">↗</div> -->
-                </div>
+                </details>
               </div>
             </section>
 
@@ -663,11 +700,12 @@ const skills = [
 ];
 
 const featuredProject = {
-  name: "Briteck Harvest",
+  name: "BritHarvest",
+  liveLink: "https://britharvest.store/",
   tagline:
     "Verified, staged farm funding for Nigeria. Money moves only when the work is proven.",
   description:
-    "My most ambitious build, and the one I care about most. Nigerian smallholder farmers grow most of the country's food but can't get credit, because lenders have no way to confirm the money reaches the field. Briteck Harvest fixes the trust problem instead of the money problem: funders' money sits in an on-chain escrow contract and is released one crop stage at a time, only after three independent agronomists verify the farm in person and their readings agree. Before any land is even approved, the platform automatically screens the area for nearby violent incidents, so funders know the security risk before they put in a naira.",
+    "My most ambitious build, and the one I care about most. Nigerian smallholder farmers grow most of the country's food but can't get credit, because lenders have no way to confirm the money reaches the field. BritHarvest fixes the trust problem instead of the money problem: funders' money sits in an on-chain escrow contract and is released one crop stage at a time, only after three independent agronomists verify the farm in person and their readings agree. Before any land is even approved, the platform automatically screens the area for nearby violent incidents, so funders know the security risk before they put in a naira.",
   highlights: [
     {
       title: "Three-agronomist verification",
@@ -777,10 +815,18 @@ const featuredProject = {
     },
   ],
   walkthrough:
-    "I'm keeping the source private while it's in development. I can run the full platform from my development environment and walk you through it live: a funding cycle from pledge to verified stage release, with every transaction checkable on the blockchain explorer.",
+    "Explore the live product at britharvest.store, or email me for a guided walkthrough of a full funding cycle — from pledge to verified stage release, with every escrow event on the blockchain explorer.",
   walkthroughHref:
-    "mailto:Achomaduonyinye@gmail.com?subject=Briteck%20Harvest%20walkthrough",
+    "mailto:Achomaduonyinye@gmail.com?subject=BritHarvest%20walkthrough",
 };
+
+function projectTeaser(text, max = 140) {
+  if (!text || text.length <= max) return text;
+  const slice = text.slice(0, max);
+  const lastSpace = slice.lastIndexOf(" ");
+  const trimmed = lastSpace > 80 ? slice.slice(0, lastSpace) : slice;
+  return `${trimmed.trim()}…`;
+}
 
 const projects = [
   {
@@ -792,118 +838,6 @@ const projects = [
     githubLink: null,
     liveLink: "https://clothing-ecommerce-navy.vercel.app/",
     videoLink: "https://www.instagram.com/reel/DewZFR-NmG9/",
-  },
-  {
-    name: "MealPort — Food Delivery Platform",
-    description:
-      "Full-stack food delivery platform for the Nigerian market connecting customers to local restaurants. Features distance-based delivery fee calculation via GPS auto-resolve and manual geocoding, Paystack payment integration, vendor self-service dashboard, and a complete order lifecycle — all with graceful fallbacks when location lookup fails.",
-    image: "/projects/mealport.jpg",
-    githubLink: null,
-    liveLink: "https://order.themealport.com/",
-  },
-  {
-    name: "Vouccom — Asset Voucher Draws",
-    description:
-      "Next.js platform for Nigerian users to win cars and other premium assets by buying low-cost vouchers into transparent live draws. Features asset listings with draw countdowns, secure voucher checkout, wallet top-ups, a user dashboard for tracking entries, and a winner verification and handover flow — with companion iOS and Android apps.",
-    status: "In testing",
-    image: "/projects/vouccom.jpg",
-    githubLink: null,
-    liveLink: "https://vouccom.com/",
-  },
-  {
-    name: "Ngbuka User App",
-    description:
-      "Frontend e-commerce platform for Ngbuka users, featuring product browsing, secure escrow payments via Paystack, order tracking, and a smooth buying experience for auto parts and services.",
-    image: "/projects/user-ngbuka.jpg",
-    githubLink: "https://github.com/onyillto/ngbuka-web",
-    liveLink: "https://staging-app.ngbuka.com/",
-  },
-  {
-    name: "Ngbuka Admin Dashboard",
-    description:
-      "Comprehensive admin panel for the Ngbuka marketplace, providing tools for user oversight, transaction monitoring, analytics, content moderation, and platform-wide management.",
-    image: "/projects/ngbuka-ad.jpg",
-    githubLink: "https://github.com/onyillto/jenny-ngbuka-admin",
-    liveLink: "https://staging-dashboard9spla.ngbuka.com/dashboard",
-  },
-  {
-    name: "Ngbuka Forum",
-    description:
-      "Community discussion platform built with Next.js (SSR) and Node.js/Express backend, supporting threaded conversations, real-time interactions, and engagement for Nigeria's auto spare parts community.",
-    image: "/projects/forum.jpg",
-    githubLink: "https://github.com/onyillto/ngbuka-blog-forum",
-    liveLink: "https://forum-staging.ngbuka.com/",
-  },
-  {
-    name: "Ngbuka Forum API",
-    description:
-      "RESTful + WebSocket API powering the Ngbuka forum, supporting user auth, post/reply creation, likes, moderation roles (admin/moderator), and real-time notifications — 15+ endpoints for community engagement.",
-    image: "/projects/postman.jpg",
-    githubLink: null,
-    liveLink: null,
-  },
-  {
-    name: "CredNow Admin Dashboard",
-    description:
-      "Secure admin dashboard built with React.js and Next.js, featuring role-based access control (RBAC), user management, analytics, and real-time monitoring for financial operations.",
-    image: "/projects/cred.jpg",
-    githubLink: "https://github.com/onyillto/crednow",
-    liveLink: "https://crednow.ng/",
-  },
-  {
-    name: "Bloomrydes API",
-    description:
-      "Scalable microservices backend for the Bloomrydes ride-sharing app (similar to Uber/Bolt), handling user auth, trip matching, real-time tracking via WebSockets, payments, and separate services for users, trips, transactions, and dashboards.",
-    image: "/projects/post.jpg",
-    githubLink: null,
-    liveLink: null,
-  },
-  {
-    name: "Bloomrydes Dashboard",
-    description:
-      "Interactive data visualization dashboard for Bloomrydes ride-sharing platform, built with Vue.js, displaying key metrics, user activity, trip analytics, and insights for over 10,000+ users.",
-    image: null,
-    githubLink: null,
-    liveLink: null,
-  },
-  {
-    name: "Ng Service - Job Marketplace",
-    description: "A comprehensive job search and booking platform with real-time notifications, automated job approvals, and seamless vendor-client communication through integrated dashboards.",
-    image: "/projects/ttt.jpg",
-    githubLink: "https://github.com/onyillto/ngbuka-web",
-    liveLink: "https://ng-service-sable.vercel.app/",
-  },
-  {
-    name: "The Kliners OP",
-    description:
-      "Home services platform connecting users with service providers, featuring secure authentication (OAuth 2.0), booking system, and deployment on Google Cloud Platform for reliability and scalability.",
-    image: "/projects/kliners.jpg",
-    githubLink: "https://github.com/onyillto/UK_KLINNER",
-    liveLink: "https://klinner-web-app.vercel.app/auth/signin",
-  },
-  {
-    name: "JayToken DApp",
-    description:
-    "Decentralised ERC-20 token interface built with React and Vite, featuring MetaMask wallet integration, live on-chain balance queries, token transfers with Sepolia chain validation, and a session transaction log. No ethers.js — raw Ethereum JSON-RPC only. Smart contract written in Solidity and verified on Sepolia Etherscan.",
-    image: "/projects/dapp.jpg",
-    githubLink: "https://github.com/onyillto/LIVE_ERC_20_BRIT_TOKEN_FRONTEND",
-    liveLink: "https://live-erc-20-brit-token-frontend.vercel.app/",
-  },
-  {
-    name: "BritToken — ERC-20 Smart Contract",
-    description:
-    "Custom ERC-20 token smart contract written in Solidity and deployed on Ethereum Sepolia Testnet. Implements a minimal ERC-20 interface with total supply, balance tracking, and transfer logic. Tested with Hardhat and Chai, and verified on Sepolia Etherscan. Built as part of Web3Bridge Cohort 14 blockchain development training.",
-    image: "/projects/ether.jpg",
-    githubLink: "https://github.com/onyillto/LIVE_ERC_20_BRIT_TOKEN_BACKEND",
-    liveLink: "https://sepolia.etherscan.io/address/0x69F31125289A1E6A84426473aA852c4E35ce12BE#code",
-  },
-  {
-    name: "Mayas Consulting",
-    description:
-      "Professional website for Mayas Consulting, highlighting strategy, operations, and growth advisory services tailored for African businesses, with case studies, service details, and client-focused design.",
-    image: "/projects/maya.jpg",
-    githubLink: null,
-    liveLink: "https://www.mayyasconsulting.com/",
   },
 ];
 
@@ -1423,10 +1357,60 @@ const contactMethods = [
   color: white;
 }
 
+.projects-list-heading {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+  margin: 8px 0 20px;
+}
+
 .projects-list {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.project-read-more {
+  margin-top: 8px;
+  border-radius: 14px;
+  border: 1px solid var(--item-border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.project-read-more > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--accent-orange);
+  user-select: none;
+}
+
+.project-read-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-read-more[open] > summary .read-more-chevron {
+  transform: rotate(180deg);
+}
+
+.read-more-chevron {
+  transition: transform 0.25s ease;
+}
+
+.featured-read-more {
+  margin-top: 16px;
+}
+
+.read-more-body {
+  padding: 0 4px 4px;
 }
 
 .project-item {
@@ -1442,6 +1426,58 @@ const contactMethods = [
   opacity: 0;
 }
 
+.project-item-collapsible {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+
+.project-item-collapsible > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  cursor: pointer;
+}
+
+.project-item-collapsible > summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-item-collapsible[open] > summary {
+  border-bottom: 1px solid var(--item-border);
+}
+
+.project-item-collapsible[open] .project-summary-cta::after {
+  content: " · Show less";
+}
+
+.project-summary-cta {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-orange);
+  white-space: nowrap;
+}
+
+.project-teaser {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.project-expanded {
+  padding: 16px 20px 20px;
+}
+
+.project-full-description {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -1453,7 +1489,11 @@ const contactMethods = [
   }
 }
 
-.project-item:hover {
+.project-item-collapsible:hover {
+  border-color: var(--accent-orange);
+}
+
+.project-item:not(.project-item-collapsible):hover {
   border-color: var(--accent-orange);
   transform: translateX(8px);
 }
@@ -1908,7 +1948,25 @@ const contactMethods = [
 .featured-tagline {
   color: var(--text-secondary);
   font-size: 16px;
-  margin: 8px 0 24px;
+  margin: 8px 0 12px;
+}
+
+.featured-live-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Space Mono", monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-lime);
+  text-decoration: none;
+  margin-bottom: 24px;
+  transition: opacity 0.2s ease;
+}
+
+.featured-live-link:hover {
+  opacity: 0.85;
+  text-decoration: underline;
 }
 
 .featured-gallery {
@@ -2035,6 +2093,23 @@ const contactMethods = [
   color: var(--text-secondary);
   font-size: 14px;
   line-height: 1.7;
+}
+
+.featured-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cta-button-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 2px solid var(--accent-orange);
+}
+
+.cta-button-secondary:hover {
+  background: rgba(255, 107, 53, 0.12);
+  box-shadow: none;
 }
 
 .featured-diamond {
