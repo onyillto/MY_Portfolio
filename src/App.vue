@@ -794,16 +794,19 @@ const stats = [
 const experience = [
   {
     category: "Professional experience",
-    company: "Mealport",
-    role: "Lead Fullstack Engineer",
-    period: "Jun 2026 – Present",
+    company: "Bloomrydes",
+    role: "Lead Backend & Fullstack Engineer (Consultant)",
+    period: "Aug 2021 – Present",
     tagline:
-      "Hyper-local food delivery platform servicing restaurants and customers in Lagos.",
+      'On-demand ride-hailing and mobility platform offering shared commuting ("9-5"), private bookings, and interstate transit in Nigeria.',
     duties: [
-      "Architected and built the fullstack food delivery platform from 0 to 100 to rescue a stalled mobile effort, driving over ₦1,000,000+ in sales volume in its first month of launch.",
-      "Engineered a cost-optimized geolocation and delivery pricing engine using OpenStreetMap/Leaflet and server-side Haversine algorithms for real-time distance-based pricing, with a tuned 1.2s debounced search to limit API calls.",
-      "Integrated Paystack payment rails and custom in-app wallet infrastructure, enabling one-tap checkouts, ledger balance tracking, and multi-step UX guards for irreversible transactions.",
-      "Developed a domain-constrained AI dish recommendation engine for natural-language queries (e.g. spicy options under ₦4,000), strictly bounded to active menu inventory to prevent hallucinations.",
+      'Spearheaded backend architecture overhaul from legacy systems, scaling infrastructure to support 4,000+ riders and multi-tiered mobility services ("9-5" car-sharing, private comfort rides, and interstate transit).',
+      "Resolved critical payment and wallet synchronization bugs by restructuring transaction reference verification pipelines.",
+      "Built and launched the web platform from scratch: new database schema, Docker containerization, and deployment on DigitalOcean.",
+      "Designed the interstate ride-sharing web app UX so older users could book long-distance trips without relying on the mobile app — opening Bloomrydes to the older-generation market.",
+      "Engineered migration to a dedicated private server for growing traffic and high-frequency payment processing.",
+      "Integrated secure Google OAuth authentication using Passport.js and Node.js.",
+      "Mentored IT software engineering interns over two years across HTML, CSS, JavaScript, and Java.",
     ],
   },
   {
@@ -821,18 +824,16 @@ const experience = [
     ],
   },
   {
-    company: "Bloomrydes",
-    role: "Lead Backend & Fullstack Engineer (Consultant)",
-    period: "Aug 2021 – Present",
+    company: "Mealport",
+    role: "Lead Fullstack Engineer",
+    period: "Jun 2026 – Present",
     tagline:
-      'On-demand ride-hailing and mobility platform offering shared commuting ("9-5"), private bookings, and interstate transit in Nigeria.',
+      "Hyper-local food delivery platform servicing restaurants and customers in Lagos.",
     duties: [
-      'Spearheaded backend architecture overhaul from legacy systems, scaling infrastructure to support 4,000+ riders and multi-tiered mobility services ("9-5" car-sharing, private comfort rides, and interstate transit).',
-      "Resolved critical payment and wallet synchronization bugs by restructuring transaction reference verification pipelines.",
-      "Built and launched the web platform from scratch: new database schema, Docker containerization, and deployment on DigitalOcean.",
-      "Engineered migration to a dedicated private server for growing traffic and high-frequency payment processing.",
-      "Integrated secure Google OAuth authentication using Passport.js and Node.js.",
-      "Mentored IT software engineering interns over two years across HTML, CSS, JavaScript, and Java.",
+      "Architected and built the fullstack food delivery platform from 0 to 100 to rescue a stalled mobile effort, driving over ₦1,000,000+ in sales volume in its first month of launch.",
+      "Engineered a cost-optimized geolocation and delivery pricing engine using OpenStreetMap/Leaflet and server-side Haversine algorithms for real-time distance-based pricing, with a tuned 1.2s debounced search to limit API calls.",
+      "Integrated Paystack payment rails and custom in-app wallet infrastructure, enabling one-tap checkouts, ledger balance tracking, and multi-step UX guards for irreversible transactions.",
+      "Developed a domain-constrained AI dish recommendation engine for natural-language queries (e.g. spicy options under ₦4,000), strictly bounded to active menu inventory to prevent hallucinations.",
     ],
   },
   {
