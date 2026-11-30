@@ -1061,7 +1061,7 @@ const projects = [
       "Automated match probability and public audit pipeline across 20+ football leagues — Dixon-Coles modeling, leak-free backtests, and market-vs-model discrepancy flags.",
     image: null,
     githubLink: null,
-    liveLink: null,
+    liveLink: "https://predict.britecknology.com/?utm_source=portfolio",
     videoLink: null,
     duties: [
       "Engineered an automated match probability engine across 20+ leagues, refining a modified Dixon-Coles goals distribution model with exponential time-decay weighting (1-year half-life) on 3+ seasons of historical match data.",
