@@ -471,8 +471,8 @@
                 <div class="sub">EXPERIENCE</div>
               </div>
               <p class="experience-intro">
-                Jobs, hackathons, and education from my resume. Product work is
-                only on the Projects tab (BritHarvest, Brit Predictor, Armari).
+                Jobs, hackathons, and education from my resume. See the Projects
+                tab for the products I've built.
               </p>
 
               <div class="experience-list">
@@ -1086,6 +1086,67 @@ const projects = [
       "Shipped in-browser drag-and-zoom photo cropping so shoppers frame the garment area before try-on.",
       "Integrated IDM-VTON virtual try-on through a secure serverless call; typical turnaround ~20 seconds per look.",
       "Separated heavy inference from the client so model keys and GPU workloads never ship to the browser.",
+    ],
+  },
+  {
+    name: "MealPort — Food Delivery Platform",
+    role: "Lead Fullstack Engineer",
+    description:
+      "Full-stack food delivery platform connecting customers in Lagos to local restaurants, with distance-based delivery pricing, Paystack payments, an in-app wallet, and a vendor self-service dashboard.",
+    image: "/projects/mealport.jpg",
+    githubLink: null,
+    liveLink: "https://order.themealport.com/",
+    videoLink: null,
+    duties: [
+      "Calculates delivery fees by distance, using GPS auto-resolve with manual geocoding as a fallback when location lookup fails.",
+      "Covers the complete order lifecycle, from restaurant discovery and checkout to vendor order management.",
+      "Recommends dishes from natural-language requests, limited to what is on active menus.",
+    ],
+  },
+  {
+    name: "Vouccom — Asset Voucher Draws",
+    description:
+      "Next.js platform for Nigerian users to win cars and other premium assets by buying low-cost vouchers into transparent live draws, with companion iOS and Android apps.",
+    status: "In testing",
+    image: "/projects/vouccom.jpg",
+    githubLink: null,
+    liveLink: "https://vouccom.com/",
+    videoLink: null,
+    duties: [
+      "Asset listings with draw countdowns and secure voucher checkout.",
+      "Wallet top-ups and a user dashboard for tracking entries.",
+      "Winner verification and handover flow.",
+    ],
+  },
+  {
+    name: "Ngbuka — Automotive Marketplace",
+    role: "Lead Fullstack Developer",
+    description:
+      "Location-based marketplace connecting car owners with spare parts vendors, mechanics, and towing services through escrow payments, with an admin dashboard and a community forum.",
+    image: "/projects/user-ngbuka.jpg",
+    githubLink: "https://github.com/onyillto/ngbuka-blog-forum",
+    liveLink: "https://staging-app.ngbuka.com/",
+    videoLink: null,
+    duties: [
+      "User app: product browsing, escrow payments via Paystack, and order tracking for auto parts and services.",
+      "Admin dashboard: user oversight, transaction monitoring, analytics, and content moderation.",
+      "Community forum (linked on GitHub): Next.js with server-side rendering for threaded discussions.",
+      "Forum API: 15+ REST and WebSocket endpoints for auth, posts, replies, likes, moderation roles, and real-time notifications.",
+    ],
+  },
+  {
+    name: "Bloomrydes — Ride-Hailing Platform",
+    role: "Lead Backend & Fullstack Engineer (Consultant)",
+    description:
+      "Ride-hailing and mobility platform in Nigeria offering shared commuting, private bookings, and interstate transit, supporting 4,000+ riders.",
+    image: null,
+    githubLink: null,
+    liveLink: "https://bloomrydes.com/",
+    videoLink: null,
+    duties: [
+      "Microservices backend with separate services for users, trips, transactions, and dashboards.",
+      "Trip matching, payments, and real-time tracking via WebSockets.",
+      "Vue.js dashboard showing key metrics, user activity, and trip analytics.",
     ],
   },
 ];
